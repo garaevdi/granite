@@ -119,6 +119,10 @@ libgranite_dep = declare_dependency(
     include_directories: [include_directories('.')],
 )
 
+if meson.is_subproject()
+    meson.override_dependency(meson.project_name(), libgranite_dep)
+endif
+
 # generate pkgconfig file
 granite_pc = pkgconfig.generate(
     libgranite,
